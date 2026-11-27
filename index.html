@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Finishing eBay sign-in…</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: #0f172a; color: #e2e8f0;
+           display: flex; align-items: center; justify-content: center; height: 100vh;
+           margin: 0; text-align: center; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>Finishing eBay sign-in…</h2>
+    <p id="msg">Sending you back to the tracker app.</p>
+    <p><a id="go" href="#">Click here if nothing happens</a></p>
+  </div>
+  <script>
+    // Must match CALLBACK_HOST, CALLBACK_PORT and CALLBACK_PATH in main.py
+    var target = "http://127.0.0.1:8080/callback" + window.location.search;
+    document.getElementById("go").href = target;
+    if (window.location.search) {
+      window.location.replace(target);
+    } else {
+      document.getElementById("msg").textContent =
+        "No sign-in information was received. Go back to the app and click Connect again.";
+      document.getElementById("go").style.display = "none";
+    }
+  </script>
+</body>
+</html>
